@@ -3,7 +3,7 @@ import numpy as np
 import math
 from PIL import Image
 import os
-import geometries_images
+# import geometries_images
 
 
 def weight_function_calculator(M1, M2, M3, a, x , Fn):
@@ -668,124 +668,124 @@ def calc_params_External_axial_semi_elliptical_surface_B2(a, Ri, Ro, c):
 # --- Master Geometry Dictionary ---
 GEOMETRIES = {
     "Through Crack in Infinite Plate": {
-        "type": "1D", "inputs": {"a": "Half Crack Length in(mm)"}, "image": geometries_images.get_geometry_image("Through Crack in Infinite Plate"),
+        "type": "1D", "inputs": {"a": "Half Crack Length in(mm)"}, "image": r"geometries/1D_1.png",
         "calc_func": calc_params_infinite_plate, "range_of_application": "Infinite Plate (a/w -> 0)"
     },
     "Center Crack in Finite Plate": {
         "type": "1D", "inputs": {"a": "Half Crack Length in(mm)", "w": "Plate Width in(mm)"},
-        "image": geometries_images.get_geometry_image("Center Crack in Finite Plate"),
+        "image": r"geometries/1D_2.png",
         "calc_func": calc_params_center_crack_finite_width, "range_of_application": "0 < 2a/w < 0.95"
     },
     "Edge Crack in Semi-Infinite Plate": {
-        "type": "1D", "inputs": {"a": "Crack Depth (in mm)"}, "image": "geometries/Edge_Crack_in_Semi_Infinite_Plate.png",
+        "type": "1D", "inputs": {"a": "Crack Depth (in mm)"}, "image": r"geometries/1D_3.png",
         "calc_func": calc_params_semi_infinite_edge, "range_of_application": "Semi-Infinite Plate (a/w -> 0)"
     },
     "Edge Crack in Finite Plate": {
-        "type": "1D", "inputs": {"a": "Crack Depth (in mm)", "w": "Plate Width (in mm)"}, "image": r"geometries/Edge_Crack_in_Finite_Plate.png",
+        "type": "1D", "inputs": {"a": "Crack Depth (in mm)", "w": "Plate Width (in mm)"}, "image": r"geometries/1D_4.png",
         "calc_func": calc_params_edge_crack_finite_width, "range_of_application": "0 < a/w < 0.8"
     },
     "Symmetrical Double Edge Cracks": {
-        "type": "1D", "inputs": {"a": "Crack Depth (in mm)", "w": "Plate Width (in mm)"}, "image": r"geometries/Symmetrical_Double_Edge_Cracks.png",
+        "type": "1D", "inputs": {"a": "Crack Depth (in mm)", "w": "Plate Width (in mm)"}, "image": r"geometries/1D_5.png",
         "calc_func": calc_params_double_edge_crack, "range_of_application": "0 < a/w < 0.8"
     },
     "Embedded Penny-Shaped Crack": {
-        "type": "2D", "inputs": {"a": "Crack Radius"}, "image": r"geometries/Embedded_Penny_Shaped_Crack.png",
+        "type": "2D", "inputs": {"a": "Crack Radius"}, "image": r"geometries/2D_1.png",
         "calc_func_a": calc_params_penny_crack, "range_of_application": "Infinite Body (Point A and B are equivalent)"
     },
     "Shallow Semi-Elliptical Crack (a/c<=1)": {
         "type": "2D", "inputs": {"a": "Crack Depth (in mm)", "c": "Half Surface Length (in mm)", "t": "Plate Thickness (in mm)"},
-        "image": r"geometries/Shallow_Semi_Elliptical_Crack.png", "calc_func_a": calc_params_shallow_semi_elliptical_a,
+        "image": r"geometries/2D_2.png", "calc_func_a": calc_params_shallow_semi_elliptical_a,
         "calc_func_b": calc_params_shallow_semi_elliptical_b,
         "range_of_application": "0 <= a/t <= 1.0; 0.2 <= a/c <= 1.0"
     },
     "Deep Semi-Elliptical Crack (a/c>1)": {
         "type": "2D", "inputs": {"a": "Crack Depth (in mm)", "c": "Half Surface Length (in mm)", "t": "Plate Thickness (in mm)"},
-        "image": r"geometries/Deep_Semi_Elliptical_Crack.png", "calc_func_a": calc_params_deep_semi_elliptical_a,
+        "image": r"geometries/2D_3.png", "calc_func_a": calc_params_deep_semi_elliptical_a,
         "calc_func_b": calc_params_deep_semi_elliptical_b,
         "range_of_application": "0 <= a/t <= 0.8; 1.0 < a/c <= 4.0"
     },
     "Quarter-Elliptical Corner Crack": {
         "type": "2D", "inputs": {"a": "Crack Depth (in mm)", "c": "Surface Length (in mm)", "t": "Plate Thickness (in mm)"},
-        "image": r"geometries/Quarter_Elliptical_Corner_Crack.png", "calc_func_a": calc_params_quarter_elliptical_a,
+        "image": r"geometries/2D_4.png", "calc_func_a": calc_params_quarter_elliptical_a,
         "calc_func_b": calc_params_quarter_elliptical_b,
         "range_of_application": "0.2 <= a/t <= 0.8; 0.2 <= a/c <= 2.0"
     },
     "Radial Edge Crack in Circular Disk": {
         "type": "Specialized 2D", "inputs": {"a": "Crack Depth (in mm)", "R": "Disk Radius (in mm)"},
-        "image": r"geometries/Radial_Edge_Crack_in_Circular_Disk.png",
+        "image": r"geometries/2D_5.png",
         "calc_func": calc_params_radial_edge_disk, "range_of_application": "0 < a/R <= 0.8"
     },
     "Edge Crack with Right-Angle Corner": {
         "type": "Specialized 2D", "inputs": {"a": "Crack Depth (in mm)", "w": "Plate Width (in mm)"},
-        "image": r"geometries/Edge_Crack_with_Right_Angle_Corner.png",
+        "image": r"geometries/2D_6.png",
         "calc_func": calc_params_right_angle_corner, "range_of_application": "0 < a/w <= 0.5"
     },
     "Edge Crack with Angular Corner": {
         "type": "Specialized 2D", "inputs": {"a": "Crack Depth (in mm)", "w": "Plate Width (in mm)",
-                                             "B": "Corner Angle (°)"}, "image": r"geometries/Edge_Crack_with_Angular_Corner.png",
+                                             "B": "Corner Angle (°)"}, "image": r"geometries/2D_7.png",
         "calc_func": calc_params_angular_corner, "range_of_application": "0 < a/w <= 0.2; 0 <= B <= 135°"
     },
     " Internal circumferential edge crack in thick Cylinder subjected to axisymmetric loading ": {
         "type": "Cylinder", "inputs": {"a": "Crack Depth (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": r"geometries/Internal_circumferential_edge_crack in_thick_Cylinder_subjected_to_axisymmetric_loading.png",
+        "image": r"geometries/3D_1.png",
         "calc_func": calc_params_cylinder_axisymmetric_loading,
         "range_of_application": "Ro/Ri=2.0 and  0 = a/t = 0.8"
     },
     "Two internal symmetrical axial edge cracks in a thick cylinder subjected to symmetrical loading ": {
         "type": "Cylinder", "inputs": {"a": "Crack Depth", "Ri": "Inner Radius", "Ro": "Outer Radius"},
-        "image": r"geometries/Two_internal_symmetrical_axial_edge_cracks_in_a_thick_cylinder_subjected_to_symmetrical_loading.png", "calc_func": calc_params_cylinder_sysmetric_lodaing,
+        "image": r"geometries/3D_2.png", "calc_func": calc_params_cylinder_sysmetric_lodaing,
         "range_of_application": " R0/Ri = 2.0  and  0.1 = s = 0.8 "
     },
     "External axial edge crack in a thick cylinder ": {
         "type": "Cylinder", "inputs": {"a": "Crack Depth", "Ri": "Inner Radius", "Ro": "Outer Radius"},
-        "image": r"geometries/External_axial_edge_crack_in_a_thick_cylinder.png", "calc_func": calc_params_cyclinder_external_axial_crack,
+        "image": r"geometries/3D_3.png", "calc_func": calc_params_cyclinder_external_axial_crack,
         "range_of_application": " R0/Ri = 2.0  and  0.1 = s = 0.8 "
     },
     "Internal circumferential semi-elliptical surface crack in a thick cylinder ": {
         "type": "Cylinder-2D", "inputs": {"a": "Crack Depth (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": "geometries/Internal_circumferential_semi-elliptical_surface crack_in_a_thick_cylinder.png", "calc_func_A": calc_params_Internal_circumferential_semi_elliptical_surface_crack_A,
+        "image": r"geometries/3D_4.png", "calc_func_A": calc_params_Internal_circumferential_semi_elliptical_surface_crack_A,
         "calc_func_B":calc_params_Internal_circumferential_semi_elliptical_surface_crack_B,
         "range_of_application": " R0/Ri = 1.1,   0.1 = a/t = 0.8, and   0.2 = a/c = 1.0"
     },
     "Internal axial semi-elliptical surface crack in a thick cylinder (Ro/Ri=2.0) ": {
         "type": "Cylinder-2D",
         "inputs": {"a": "Crack Depth", "c": "Half Crack Length (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": "geometries/Internal_axial semi_elliptical surface_crack_in_a thick_cylinder.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_A1,
+        "image": r"geometries/3D_5.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_A1,
         "calc_func_b": calc_params_Internal_axial_semi_elliptical_surface_B1,
         "range_of_application": " R0/Ri = 2.0, 0 = a/t = 0.8, a/c = 0 and  0.2 = a/c = 1.0"
     },
     "Internal axial semi-elliptical surface crack in a thick cylinder(Ro/Ri=1.5) ": {
         "type": "Cylinder-2D",
         "inputs": {"a": "Crack Depth", "c": "Half Crack Length (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": "geometries/Internal_axial semi_elliptical surface_crack_in_a thick_cylinder.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_crack_A2,
+        "image": r"geometries/3D_6.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_crack_A2,
         "calc_func_b": calc_params_Internal_axial_semi_elliptical_surface_B2,
         "range_of_application": "R0/Ri = 1.5,  0 = a/t = 0.8, a/c = 0 and  0.2 = a/c = 1.0 "
     },
     "Internal axial semi-elliptical surface crack in a thick cylinder (Ro/Ri=1.25) ": {
         "type": "Cylinder-2D",
         "inputs": {"a": "Crack Depth", "c": "Half Crack Length (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": "geometries/Internal_axial semi_elliptical surface_crack_in_a thick_cylinder.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_crack_A3,
+        "image": r"geometries/3D_7.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_crack_A3,
         "calc_func_b": calc_params_Internal_axial_semi_elliptical_surface_B3,
         "range_of_application": " R0/Ri = 1.25, 0 = a/t = 0.8, and a/c = 0 and 0.2 = a/c = 1.0"
     },
     "Internal axial semi-elliptical surface crack in a thick cylinder (Ro/Ri=1.1) ": {
         "type": "Cylinder-2D",
         "inputs": {"a": "Crack Depth", "c": "Half Crack Length (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": "geometries/Internal_axial semi_elliptical surface_crack_in_a thick_cylinder.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_crack_A4,
+        "image": r"geometries/3D_8.png", "calc_func_a": calc_params_Internal_axial_semi_elliptical_surface_crack_A4,
         "calc_func_b": calc_params_Internal_axial_semi_elliptical_surface_B4,
         "range_of_application": " R0/Ri = 1.1, 0 = a/t = 0.8, and a/c = 0 and 0.2 = a/c = 1.0"
     },
     " External axial semi-elliptical surface crack in a thick cylinder (Ro/Ri=2.0) ": {
         "type": "Cylinder-2D",
         "inputs": {"a": "Crack Depth", "c": "Half Crack Length (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": "geometries/External_axial_semi_elliptical_surface_crack_in_a_thick_cylinder.png", "calc_func_a": calc_params_External_axial_semi_elliptical_surface_crack_A1,
+        "image": r"geometries/3D_9.png", "calc_func_a": calc_params_External_axial_semi_elliptical_surface_crack_A1,
         "calc_func_b": calc_params_External_axial_semi_elliptical_surface_B1,
         "range_of_application": "R0/Ri = 2.0, 0 = a/t = 1.0, a/c = 0 and 0.2 = a/c = 1.0 "
     },
     "External axial semi-elliptical surface crack in a thick cylinder (Ro/Ri=1.5)": {
         "type": "Cylinder-2D",
         "inputs": {"a": "Crack Depth", "c": "Half Crack Length (in mm)", "Ri": "Inner Radius (in mm)", "Ro": "Outer Radius (in mm)"},
-        "image": "geometries/External_axial_semi_elliptical_surface_crack_in_a_thick_cylinder.png", "calc_func_a": calc_params_External_axial_semi_elliptical_surface_crack_A2,
+        "image": r"geometries/3D_10.png", "calc_func_a": calc_params_External_axial_semi_elliptical_surface_crack_A2,
         "calc_func_b": calc_params_External_axial_semi_elliptical_surface_B2,
         "range_of_application": "R0/Ri = 1.5, 0 = a/t = 1.0, a/c = 0 and 0.2 = a/c = 1.0"
     },
@@ -864,8 +864,8 @@ def configure_main_window(geom_name):
     texture_tag = f"img_{geom_name}"
     if not dpg.does_item_exist(texture_tag):
         print(f"Warning: Texture {texture_tag} not found. Using default.")
-        texture_tag = "img_default"  # Fallback texture
-    dpg.set_value("image", texture_tag)
+        texture_tag = "img_default"
+    dpg.configure_item("image", texture_tag=texture_tag)
     print(f"Switched image to {texture_tag}")  # Debug print
 
 def select_geometry_and_open_main(sender, app_data, user_data):
